@@ -4,7 +4,7 @@ Implement the `App` with `Home` page available at `/` and `Tabs` page available
 at `/tabs`. Each page should have the correct title `Home page` or `Tabs page`.
 The `Tabs` page should also display the `Tabs` component that you previously implemented in the **Lifting State Up** lesson.
 
-> Here is [the working version](https://mate-academy.github.io/react_tabs-with-router)
+> Here is [the working version](https://mate-academy.github.io/react_tabs-with-router/)
 
 1. Navigation with `Home` and `Tabs` links:
     - should be visible on every page;
@@ -31,5 +31,5 @@ The `Tabs` page should also display the `Tabs` component that you previously imp
 - Implement a solution following the [React task guideline](https://github.com/mate-academy/react_task-guideline#react-tasks-guideline).
 - Use the [React TypeScript cheat sheet](https://mate-academy.github.io/fe-program/js/extra/react-typescript).
 - Open one more terminal and run tests with `npm test` to ensure your solution is correct.
-- Replace `<your_account>` with your Github username in the [DEMO LINK](https://<your_account>.github.io/react_tabs-with-router/) and add it to the PR description.
+- Replace `<your_account>` with your Github username in the [DEMO LINK](https://maxmodrr.github.io/react_tabs-with-router/) and add it to the PR description.
 
