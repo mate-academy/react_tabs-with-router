@@ -45,10 +45,7 @@ const TabsPage = () => {
     <>
       <h1 className="title">Tabs page</h1>
 
-      <Tabs
-        tabs={tabs}
-        selectedTab={selectedTab}
-      />
+      <Tabs tabs={tabs} selectedTab={selectedTab} />
     </>
   );
 };
@@ -72,18 +69,14 @@ export const App = () => {
           <div className="navbar-brand">
             <Link
               to="/"
-              className={`navbar-item ${
-                pathname === '/' ? 'is-active' : ''
-              }`}
+              className={`navbar-item ${pathname === '/' ? 'is-active' : ''}`}
             >
               Home
             </Link>
 
             <Link
               to="/tabs"
-              className={`navbar-item ${
-                isTabsActive ? 'is-active' : ''
-              }`}
+              className={`navbar-item ${isTabsActive ? 'is-active' : ''}`}
             >
               Tabs
             </Link>
@@ -97,26 +90,14 @@ export const App = () => {
             <Route path="/" element={<HomePage />} />
 
             <Route path="tabs">
-              <Route
-                index
-                element={<TabsPage />}
-              />
+              <Route index element={<TabsPage />} />
 
-              <Route
-                path=":tabId"
-                element={<TabsPage />}
-              />
+              <Route path=":tabId" element={<TabsPage />} />
             </Route>
 
-            <Route
-              path="/home"
-              element={<Navigate to="/" replace />}
-            />
+            <Route path="/home" element={<Navigate to="/" replace />} />
 
-            <Route
-              path="*"
-              element={<PageNotFound />}
-            />
+            <Route path="*" element={<PageNotFound />} />
           </Routes>
         </div>
       </div>

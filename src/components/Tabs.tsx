@@ -15,22 +15,16 @@ export const Tabs = ({ tabs, selectedTab }: Props) => {
             <li
               key={tab.id}
               data-cy="Tab"
-              className={
-                selectedTab?.id === tab.id ? 'is-active' : ''
-              }
+              className={selectedTab?.id === tab.id ? 'is-active' : ''}
             >
-              <Link to={`/tabs/${tab.id}`}>
-                {tab.title}
-              </Link>
+              <Link to={`/tabs/${tab.id}`}>{tab.title}</Link>
             </li>
           ))}
         </ul>
       </div>
 
       <div className="block" data-cy="TabContent">
-        {selectedTab
-          ? selectedTab.content
-          : 'Please select a tab'}
+        {selectedTab ? selectedTab.content : 'Please select a tab'}
       </div>
     </>
   );
