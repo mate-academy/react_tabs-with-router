@@ -12,14 +12,29 @@ import {
 } from 'react-router-dom';
 
 import { Tab } from './types/Tab';
+import { Tabs } from './components/Tabs';
 
 const tabs: Tab[] = [
-  { id: 'tab-1', title: 'Tab 1', content: 'Some text 1' },
-  { id: 'tab-2', title: 'Tab 2', content: 'Some text 2' },
-  { id: 'tab-3', title: 'Tab 3', content: 'Some text 3' },
+  {
+    id: 'tab-1',
+    title: 'Tab 1',
+    content: 'Some text 1',
+  },
+  {
+    id: 'tab-2',
+    title: 'Tab 2',
+    content: 'Some text 2',
+  },
+  {
+    id: 'tab-3',
+    title: 'Tab 3',
+    content: 'Some text 3',
+  },
 ];
 
-const HomePage = () => <h1 className="title">Home page</h1>;
+const HomePage = () => {
+  return <h1 className="title">Home page</h1>;
+};
 
 const TabsPage = () => {
   const { tabId } = useParams();
@@ -30,31 +45,22 @@ const TabsPage = () => {
     <>
       <h1 className="title">Tabs page</h1>
 
-      <div className="tabs is-boxed">
-        <ul>
-          {tabs.map(tab => (
-            <li
-              key={tab.id}
-              data-cy="Tab"
-              className={selectedTab?.id === tab.id ? 'is-active' : ''}
-            >
-              <Link to={`/tabs/${tab.id}`}>{tab.title}</Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div className="block" data-cy="TabContent">
-        {selectedTab ? selectedTab.content : 'Please select a tab'}
-      </div>
+      <Tabs
+        tabs={tabs}
+        selectedTab={selectedTab}
+      />
     </>
   );
 };
 
-const PageNotFound = () => <h1 className="title">Page not found</h1>;
+const PageNotFound = () => {
+  return <h1 className="title">Page not found</h1>;
+};
 
 export const App = () => {
   const { pathname } = useLocation();
+
+  const isTabsActive = /^\/tabs(?:\/[^/]+)?$/.test(pathname);
 
   return (
     <>
@@ -66,7 +72,9 @@ export const App = () => {
           <div className="navbar-brand">
             <Link
               to="/"
-              className={`navbar-item ${pathname === '/' ? 'is-active' : ''}`}
+              className={`navbar-item ${
+                pathname === '/' ? 'is-active' : ''
+              }`}
             >
               Home
             </Link>
@@ -74,7 +82,7 @@ export const App = () => {
             <Link
               to="/tabs"
               className={`navbar-item ${
-                pathname.startsWith('/tabs') ? 'is-active' : ''
+                isTabsActive ? 'is-active' : ''
               }`}
             >
               Tabs
@@ -89,13 +97,26 @@ export const App = () => {
             <Route path="/" element={<HomePage />} />
 
             <Route path="tabs">
-              <Route index element={<TabsPage />} />
-              <Route path=":tabId" element={<TabsPage />} />
+              <Route
+                index
+                element={<TabsPage />}
+              />
+
+              <Route
+                path=":tabId"
+                element={<TabsPage />}
+              />
             </Route>
 
-            <Route path="/home" element={<Navigate to="/" replace />} />
+            <Route
+              path="/home"
+              element={<Navigate to="/" replace />}
+            />
 
-            <Route path="*" element={<PageNotFound />} />
+            <Route
+              path="*"
+              element={<PageNotFound />}
+            />
           </Routes>
         </div>
       </div>
