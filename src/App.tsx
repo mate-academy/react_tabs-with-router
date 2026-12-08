@@ -19,9 +19,7 @@ const tabs: Tab[] = [
   { id: 'tab-3', title: 'Tab 3', content: 'Some text 3' },
 ];
 
-const HomePage = () => (
-  <h1 className="title">Home page</h1>
-);
+const HomePage = () => <h1 className="title">Home page</h1>;
 
 const TabsPage = () => {
   const { tabId } = useParams();
@@ -38,30 +36,22 @@ const TabsPage = () => {
             <li
               key={tab.id}
               data-cy="Tab"
-              className={
-                selectedTab?.id === tab.id ? 'is-active' : ''
-              }
+              className={selectedTab?.id === tab.id ? 'is-active' : ''}
             >
-              <Link to={`/tabs/${tab.id}`}>
-                {tab.title}
-              </Link>
+              <Link to={`/tabs/${tab.id}`}>{tab.title}</Link>
             </li>
           ))}
         </ul>
       </div>
 
       <div className="block" data-cy="TabContent">
-        {selectedTab
-          ? selectedTab.content
-          : 'Please select a tab'}
+        {selectedTab ? selectedTab.content : 'Please select a tab'}
       </div>
     </>
   );
 };
 
-const PageNotFound = () => (
-  <h1 className="title">Page not found</h1>
-);
+const PageNotFound = () => <h1 className="title">Page not found</h1>;
 
 export const App = () => {
   const { pathname } = useLocation();
@@ -76,9 +66,7 @@ export const App = () => {
           <div className="navbar-brand">
             <Link
               to="/"
-              className={`navbar-item ${
-                pathname === '/' ? 'is-active' : ''
-              }`}
+              className={`navbar-item ${pathname === '/' ? 'is-active' : ''}`}
             >
               Home
             </Link>
@@ -105,10 +93,7 @@ export const App = () => {
               <Route path=":tabId" element={<TabsPage />} />
             </Route>
 
-            <Route
-              path="/home"
-              element={<Navigate to="/" replace />}
-            />
+            <Route path="/home" element={<Navigate to="/" replace />} />
 
             <Route path="*" element={<PageNotFound />} />
           </Routes>
