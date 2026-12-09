@@ -2,6 +2,10 @@ iframe {
   display: none;
 }
 
-.navbar-brand > .navbar-item.is-active > .navbar-item {
+.navbar-brand > .navbar-item > a {
+  color: inherit;
+}
+
+.navbar-brand > .navbar-item.is-active > a {
   color: #485fc7;
 }

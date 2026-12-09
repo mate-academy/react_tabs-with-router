@@ -24,14 +24,7 @@ export const App = () => {
                 'is-active': isHomeRoute,
               })}
             >
-              <Link
-                to="/"
-                className={classNames('navbar-item', {
-                  'is-active': isHomeRoute,
-                })}
-              >
-                Home
-              </Link>
+              <Link to="/">Home</Link>
             </div>
 
             <div
@@ -39,14 +32,7 @@ export const App = () => {
                 'is-active': isTabsRoute,
               })}
             >
-              <Link
-                to="tabs"
-                className={classNames('navbar-item', {
-                  'is-active': isTabsRoute,
-                })}
-              >
-                Tabs
-              </Link>
+              <Link to="/tabs">Tabs</Link>
             </div>
           </div>
         </div>
