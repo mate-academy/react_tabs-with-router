@@ -2,6 +2,7 @@
 const page = {
   title: () => cy.get('.title'),
   nav: () => cy.getByDataCy('Nav'),
+  navItem: text => page.nav().contains('a', text).parent(),
   tabs: () => cy.getByDataCy('Tab'),
   assertContent: (text) => cy.getByDataCy('TabContent').should('have.text', text),
   assertTabActive: index => page.tabs().eq(index).should('have.class', 'is-active'),
@@ -77,27 +78,27 @@ describe('', () => {
       page.nav().should('exist');
     });
 
-    it('should have a Home link with `is-active` class', () => {
+    it('should mark the Home navigation item as active', () => {
       cy.visit('/');
       page.nav()
         .contains('a', 'Home')
-        .should('have.attr', 'href', '#/')
-        .and('have.class', 'is-active');
+        .should('have.attr', 'href', '#/');
+      page.navItem('Home').should('have.class', 'is-active');
     });
 
-    it('should have Tabs link without `is-active` class', () => {
+    it('should leave the Tabs navigation item inactive', () => {
       cy.visit('/');
       page.nav()
         .contains('a', 'Tabs')
-        .should('have.attr', 'href', '#/tabs')
-        .and('not.have.class', 'is-active');
+        .should('have.attr', 'href', '#/tabs');
+      page.navItem('Tabs').should('not.have.class', 'is-active');
     });
 
     it('should not have active links on a wrong page', () => {
       cy.visit('/#/some/not/existing/page');
 
-      page.nav().contains('a', 'Home').should('not.have.class', 'is-active');
-      page.nav().contains('a', 'Tabs').should('not.have.class', 'is-active');
+      page.navItem('Home').should('not.have.class', 'is-active');
+      page.navItem('Tabs').should('not.have.class', 'is-active');
     });
   });
 
@@ -113,15 +114,11 @@ describe('', () => {
     });
 
     it('should have Tabs link active', () => {
-      page.nav()
-        .contains('a', 'Tabs')
-        .and('have.class', 'is-active');
+      page.navItem('Tabs').should('have.class', 'is-active');
     });
 
     it('should have Home link not active', () => {
-      page.nav()
-        .contains('a', 'Home')
-        .and('not.have.class', 'is-active');
+      page.navItem('Home').should('not.have.class', 'is-active');
     });
 
     it('should show 3 tabs', () => {
@@ -176,8 +173,7 @@ describe('', () => {
 
     it('should hightlight Tabs link in the nav when a tab is selected', () => {
       cy.visit('/#/tabs/tab-1');
-      page.nav().contains('a', 'Tabs')
-        .should('have.class', 'is-active');
+      page.navItem('Tabs').should('have.class', 'is-active');
     });
 
     it('should correctly select a second tab', () => {
@@ -215,8 +211,7 @@ describe('', () => {
     it('should hightlight Tabs link in the nav when a tabId is wrong', () => {
       cy.visit('/#/tabs/tab-4');
 
-      page.nav().contains('a', 'Tabs')
-        .should('have.class', 'is-active');
+      page.navItem('Tabs').should('have.class', 'is-active');
     });
   });
 });
