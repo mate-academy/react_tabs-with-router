@@ -1,11 +1,15 @@
-import { NavLink } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import classNames from 'classnames';
 
-const getLinkClass = ({ isActive }: { isActive: boolean }) => {
+const getLinkClass = (isActive: boolean) => {
   return classNames('navbar-item', { 'is-active': isActive });
 };
 
 export const Navigation = () => {
+  const { pathname } = useLocation();
+  const isHomeActive = pathname === '/';
+  const isTabsActive = pathname === '/tabs' || pathname.startsWith('/tabs/');
+
   return (
     <nav
       className="navbar is-light is-fixed-top is-mobile has-shadow"
@@ -13,12 +17,12 @@ export const Navigation = () => {
     >
       <div className="container">
         <div className="navbar-brand">
-          <NavLink to="/" className={getLinkClass}>
+          <Link to="/" className={getLinkClass(isHomeActive)}>
             Home
-          </NavLink>
-          <NavLink to="/tabs" className={getLinkClass}>
+          </Link>
+          <Link to="/tabs" className={getLinkClass(isTabsActive)}>
             Tabs
-          </NavLink>
+          </Link>
         </div>
       </div>
     </nav>
