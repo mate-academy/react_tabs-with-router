@@ -1,10 +1,12 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import cn from 'classnames';
 
 const links = ['Home', 'Tabs'];
 
 export const Navbar: React.FC = () => {
+  const location = useLocation();
+
   return (
     <nav
       className="navbar is-light is-fixed-top is-mobile has-shadow"
@@ -15,17 +17,15 @@ export const Navbar: React.FC = () => {
           {/* Links */}
           {links.map((link, index) => {
             return (
-              <NavLink
+              <Link
                 key={index}
                 to={link === 'Home' ? '/' : `/${link.toLowerCase()}`}
-                className={({ isActive }) => {
-                  return cn('navbar-item', {
-                    'is-active': isActive,
-                  });
-                }}
+                className={cn('navbar-item', {
+                  'is-active': link.toLowerCase() === `${location}`,
+                })}
               >
                 {link}
-              </NavLink>
+              </Link>
             );
           })}
         </div>

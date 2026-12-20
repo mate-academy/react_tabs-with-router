@@ -6,7 +6,6 @@ import { Outlet } from 'react-router-dom';
 
 export const App = () => (
   <>
-    <html className="has-navbar-fixed-top"></html>
     <Navbar />
 
     <Outlet />

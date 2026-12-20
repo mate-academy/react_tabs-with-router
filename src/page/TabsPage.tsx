@@ -1,7 +1,7 @@
 import React from 'react';
 import { Title } from '../data/title';
 import { tabs } from '../data/tabs';
-import { NavLink, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import cn from 'classnames';
 
 export const TabsPage: React.FC = () => {
@@ -24,7 +24,7 @@ export const TabsPage: React.FC = () => {
                   'is-active': tabId === tab.id,
                 })}
               >
-                <NavLink to={`../${tab.id}`}>{tab.title}</NavLink>
+                <Link to={`/tabs/${tab.id}`}>{tab.title}</Link>
               </li>
             ))}
           </ul>
