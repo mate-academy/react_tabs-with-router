@@ -26,7 +26,11 @@ export const App = () => {
 
             <Link
               to="/tabs"
-              className={`navbar-item ${pathname.startsWith('/tabs') ? 'is-active' : ''}`}
+              className={`navbar-item ${
+                pathname === '/tabs' || pathname.startsWith('/tabs/')
+                  ? 'is-active'
+                  : ''
+              }`}
             >
               Tabs
             </Link>
