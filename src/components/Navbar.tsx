@@ -5,7 +5,7 @@ import cn from 'classnames';
 const links = ['Home', 'Tabs'];
 
 export const Navbar: React.FC = () => {
-  const location = useLocation();
+  const { pathname } = useLocation();
 
   return (
     <nav
@@ -21,7 +21,9 @@ export const Navbar: React.FC = () => {
                 key={index}
                 to={link === 'Home' ? '/' : `/${link.toLowerCase()}`}
                 className={cn('navbar-item', {
-                  'is-active': link.toLowerCase() === `${location}`,
+                  'is-active':
+                    (link === 'Home' && pathname === '/') ||
+                    pathname.startsWith(`/${link.toLowerCase()}`),
                 })}
               >
                 {link}
