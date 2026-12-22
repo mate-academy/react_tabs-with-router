@@ -32,4 +32,4 @@ export const Tabs = () => {
       </div>
     </>
   );
-}
+};
