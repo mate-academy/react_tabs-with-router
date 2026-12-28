@@ -1,15 +1,15 @@
 import React from 'react';
 import cn from 'classnames';
 import { Tab } from '../types/Tab';
-import { Link, useParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 type Props = {
   tabs: Tab[];
+  selectedTabId?: string;
 };
 
-export const Tabs: React.FC<Props> = ({ tabs }) => {
-  const { tabId } = useParams();
-  const activeTab = tabs.find(tab => tab.id === tabId);
+export const Tabs: React.FC<Props> = ({ tabs, selectedTabId }) => {
+  const activeTab = tabs.find(tab => tab.id === selectedTabId);
 
   return (
     <div data-cy="TabsComponent">
