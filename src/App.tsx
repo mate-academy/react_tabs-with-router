@@ -23,22 +23,34 @@ export const App = () => {
       >
         <div className="container">
           <div className="navbar-brand">
-            <Link
-              to="/"
-              className={classNames('navbar-item', {
+            <div
+              className={classNames({
                 'is-active': pathname === '/',
               })}
             >
-              Home
-            </Link>
-            <Link
-              to="/tabs"
-              className={classNames('navbar-item', {
+              <Link
+                className={classNames('navbar-item', {
+                  'is-active': pathname === '/',
+                })}
+                to="/"
+              >
+                Home
+              </Link>
+            </div>
+            <div
+              className={classNames({
                 'is-active': pathname.startsWith('/tabs'),
               })}
             >
-              Tabs
-            </Link>
+              <Link
+                to="/tabs"
+                className={classNames('navbar-item', {
+                  'is-active': pathname.startsWith('/tabs'),
+                })}
+              >
+                Tabs
+              </Link>
+            </div>
           </div>
         </div>
       </nav>
